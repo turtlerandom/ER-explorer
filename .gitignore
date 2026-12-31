@@ -1,0 +1,17 @@
+# Private copies of the articles and source workbooks
+/local-pages/
+*.pdf
+!/output/pdf/METHODS.pdf
+*.xlsx
+*.xls
+
+# Local tooling and generated files
+node_modules/
+*.log
+__pycache__/
+.browser-test/
+/tmp/
+.env
+.env.*
+Thumbs.db
+.DS_Store

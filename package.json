@@ -1,0 +1,12 @@
+{
+  "name": "enemy-release-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "test": "node --test data/rules.test.mjs tests/model.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=22" }
+}

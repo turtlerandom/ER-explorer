@@ -1,0 +1,362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enemy release hypothesis and publication evidence",
+  "description": "Journal page numbers in source fields refer to the parent study. Expert keys are row numbers in Hi-K_Enemy_release.xlsx, Relevant papers. Derived judgments follow rules.mjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "comparisonFramework", "hypothesis", "studies", "expertAnnotations", "questions"],
+  "properties": {
+    "version": {"const": "1.1"},
+    "comparisonFramework": {"$ref": "#/$defs/comparisonFramework"},
+    "hypothesis": {"$ref": "#/$defs/hypothesis"},
+    "studies": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z]+$"
+      },
+      "additionalProperties": {"$ref": "#/$defs/study"}
+    },
+    "expertAnnotations": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*$"
+      },
+      "additionalProperties": {"$ref": "#/$defs/annotation"}
+    },
+    "questions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z]+[1-9][0-9]*$"
+      },
+      "additionalProperties": {"$ref": "#/$defs/question"}
+    }
+  },
+  "$defs": {
+    "comparisonFramework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designs", "labels"],
+      "properties": {
+        "designs": {
+          "type": "object",
+          "required": ["HAI", "ANI", "P HA", "P AN"],
+          "propertyNames": {"enum": ["HAI", "ANI", "P HA", "P AN"]},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reference", "indicator", "question"],
+            "properties": {
+              "reference": {"enum": ["across_ranges", "local_natives"]},
+              "indicator": {"enum": ["infestation", "performance"]},
+              "question": {"type": "string", "pattern": "\\S"}
+            }
+          }
+        },
+        "labels": {
+          "type": "object",
+          "required": ["reference", "indicator", "target", "comparator", "origin", "specificity", "measure", "unit", "method"],
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"type": "string", "pattern": "\\S"}
+          }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement", "sources", "nodes", "links"],
+      "properties": {
+        "id": {"const": "ER"},
+        "statement": {"type": "string", "pattern": "\\S"},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true
+        },
+        "nodes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["introduction", "original", "acquisition", "burden", "harm", "success"],
+          "properties": {
+            "introduction": {"type": "string", "pattern": "\\S"},
+            "original": {"type": "string", "pattern": "\\S"},
+            "acquisition": {"type": "string", "pattern": "\\S"},
+            "burden": {"type": "string", "pattern": "\\S"},
+            "harm": {"type": "string", "pattern": "\\S"},
+            "success": {"type": "string", "pattern": "\\S"}
+          }
+        },
+        "links": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "proposedRelation"],
+            "properties": {
+              "from": {"type": "string", "pattern": "\\S"},
+              "to": {"type": "string", "pattern": "\\S"},
+              "proposedRelation": {"type": "string", "pattern": "\\S"}
+            }
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["citation", "doi", "design", "region", "coverage", "samples"],
+      "properties": {
+        "citation": {"type": "string", "pattern": "\\S"},
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.[0-9]+/"
+        },
+        "design": {"type": "string", "pattern": "\\S"},
+        "region": {"type": "string", "pattern": "\\S"},
+        "coverage": {"type": "string", "pattern": "\\S"},
+        "samples": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z_]+$"
+          },
+          "additionalProperties": {"$ref": "#/$defs/sample"}
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "source"],
+      "properties": {
+        "nativeComparator": {"type": "string", "pattern": "\\S"},
+        "description": {"type": "string", "pattern": "\\S"},
+        "source": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "code", "verdict", "enemyDifferentiation"],
+      "properties": {
+        "study": {"type": "string", "pattern": "\\S"},
+        "code": {
+          "enum": ["HAI", "ANI", "P HA", "P AN"]
+        },
+        "verdict": {
+          "enum": ["Supported", "Questioned", "Undecided"]
+        },
+        "enemyDifferentiation": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["study", "expertRow", "H", "C", "authors", "analyses"],
+      "properties": {
+        "study": {"type": "string", "pattern": "\\S"},
+        "expertRow": {
+          "anyOf": [
+            {"type": "integer", "minimum": 1},
+            {"type": "null"}
+          ]
+        },
+        "H": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "formulation", "source"],
+          "properties": {
+            "text": {"type": "string", "pattern": "\\S"},
+            "formulation": {
+              "enum": ["explicit", "reconstructed", "contextual"]
+            },
+            "source": {"type": "string", "pattern": "\\S"}
+          }
+        },
+        "C": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["samples", "detail", "source"],
+          "properties": {
+            "samples": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "pattern": "\\S"},
+              "uniqueItems": true
+            },
+            "detail": {"type": "string", "pattern": "\\S"},
+            "source": {"type": "string", "pattern": "\\S"}
+          }
+        },
+        "authors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "source"],
+          "properties": {
+            "text": {"type": "string", "pattern": "\\S"},
+            "source": {"type": "string", "pattern": "\\S"}
+          }
+        },
+        "analyses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/analysis"}
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "indicator", "target", "reference", "comparator", "scope", "expected", "O", "E"],
+      "description": "A test or summary nested under a study question. The expected direction refers to the introduced group. An expert row belongs to the enclosing question.",
+      "properties": {
+        "comparator": {
+          "enum": ["conspecifics", "native_competitor", "native_community", "native_predator", "none"]
+        },
+        "exploratory": {"type": "boolean", "default": false},
+        "question": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Editorial question for this specific analysis, including exploratory summaries."
+        },
+        "indicator": {
+          "enum": ["infestation", "performance", null],
+          "description": "Indicator for the comparison design. Null identifies observations without a measured contrast."
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]+[1-9][0-9]*\\.[a-z_]+$"
+        },
+        "target": {
+          "enum": ["original", "burden", "harm", "acquisition", "success"]
+        },
+        "reference": {
+          "enum": ["across_ranges", "local_natives", "none"]
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "specificity", "taxon"],
+          "properties": {
+            "origin": {
+              "enum": ["native_range", "any", "local"]
+            },
+            "specificity": {"enum": ["unrestricted", "specialists", "generalists"]},
+            "taxon": {"type": ["string", "null"], "pattern": "\\S"}
+          }
+        },
+        "expected": {
+          "enum": ["lower", "weaker_negative", "higher", "none"]
+        },
+        "O": {"$ref": "#/$defs/operation"},
+        "E": {"$ref": "#/$defs/evidence"}
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measure", "unit", "method", "detail", "source"],
+      "properties": {
+        "measure": {
+          "enum": ["species_richness", "genus_richness", "abundance", "prevalence", "intensity", "residual_condition", "relative_condition", "parasite_origin", "parasite_exchange", "invasion_success"]
+        },
+        "unit": {
+          "enum": ["population", "fish", "infected_fish", "sample", "community", "species"]
+        },
+        "method": {"type": "string", "pattern": "\\S"},
+        "selection": {"type": "string", "pattern": "\\S"},
+        "sampleSubset": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^[a-z_]+$"},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "detail": {"type": "string", "pattern": "\\S"},
+        "source": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observation", "source", "assessment"],
+      "properties": {
+        "observation": {"type": "string", "pattern": "\\S"},
+        "source": {"type": "string", "pattern": "\\S"},
+        "estimates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/estimate"}
+        },
+        "assessment": {"$ref": "#/$defs/assessment"}
+      }
+    },
+    "estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statistic", "group", "value"],
+      "properties": {
+        "statistic": {"type": "string", "pattern": "\\S"},
+        "group": {"type": "string", "pattern": "\\S"},
+        "value": {"type": "number"},
+        "relation": {
+          "enum": ["lt", "gt"]
+        },
+        "ci95": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "number"}
+        },
+        "nullValue": {"type": "number"},
+        "source": {"type": "string", "pattern": "\\S"}
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["relevance", "pattern", "basis", "reason", "limitations"],
+      "allOf": [
+        {
+          "if": {"properties": {"basis": {"const": "resolved_contrast"}}},
+          "then": {"properties": {
+            "relevance": {"const": "direct"},
+            "pattern": {"enum": ["predicted", "opposite"]}
+          }}
+        },
+        {
+          "if": {"properties": {"basis": {"const": "context_only"}}},
+          "then": {"properties": {
+            "relevance": {"const": "contextual"},
+            "pattern": {"const": "not_applicable"}
+          }}
+        }
+      ],
+      "properties": {
+        "relevance": {
+          "enum": ["direct", "indirect", "contextual"]
+        },
+        "pattern": {
+          "enum": ["predicted", "opposite", "equal_observed", "unclear", "not_applicable"]
+        },
+        "basis": {
+          "enum": ["resolved_contrast", "unresolved_contrast", "descriptive_only", "missing_contrast", "reporting_issue", "context_only"]
+        },
+        "reason": {"type": "string", "pattern": "\\S"},
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "\\S"},
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

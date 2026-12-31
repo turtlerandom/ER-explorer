@@ -1,0 +1,308 @@
+{
+  "Enemy release": [
+    [
+      "Enemy release",
+      "The enemy release hypothesis (ER) proposes that introduced species may establish and spread more easily when they escape natural enemies that limit them in their native range."
+    ],
+    [
+      "Natural enemies",
+      "Organisms that can reduce another species’ survival, growth or reproduction. Examples include predators, parasites and pathogens. The three fish studies focus on parasites."
+    ],
+    [
+      "Sub-hypothesis",
+      "A specific prediction derived from a broader hypothesis. The four branches shown here combine two outcomes with two host comparisons. Other branches exist in the wider ER framework."
+    ],
+    [
+      "Enemy scope",
+      "Which parasites count towards a prediction. A study can restrict the count by geographic origin, host specificity or taxonomic group. A specialist can be locally acquired."
+    ],
+    [
+      "HAI / ANI",
+      "These ER sub-hypotheses predict lower infestation in introduced fish. HAI compares the same host species across its native and introduced ranges. ANI compares introduced fish with local native fish in the same range."
+    ],
+    [
+      "P HA / P AN",
+      "These ER sub-hypotheses concern host performance. P HA compares the same species across ranges. P AN compares introduced and local native hosts. Here, less harm would appear as a weaker negative association between parasite burden and body condition."
+    ],
+    [
+      "Loss of original parasites",
+      "Fish may leave some of their native-range parasites behind. A parasite missing from a survey may also have escaped detection."
+    ],
+    [
+      "Overall parasite burden",
+      "The extent of infestation across all parasite origins included in a study. New infections can offset losses of original parasites. Species counts and individual parasite counts can change in different directions."
+    ],
+    [
+      "Release from harm",
+      "Introduced hosts may suffer less harm even if they carry as many parasites. Lacerda et al. examined how parasite counts related to fish condition in two basins."
+    ],
+    [
+      "Acquisition and spillover",
+      "Acquisition occurs when introduced fish pick up local parasites. Spillover here means introduced parasites reaching native fish. Finding a parasite in both host groups alone cannot establish the direction of transmission."
+    ],
+    [
+      "Proposed mechanism",
+      "A possible chain of ecological events. Fish may lose parasites after introduction, experience less harm and spread more easily. Each step needs its own evidence."
+    ],
+    [
+      "Establishment and spread",
+      "Establishment means forming a self-sustaining population in the new range. Spread means expanding to other sites. None of the three studies tested whether enemy release caused either outcome."
+    ]
+  ],
+  "Hosts and enemies": [
+    [
+      "Host and parasite",
+      "A parasite lives on or inside a host, obtaining resources at the host’s expense. Here the hosts are freshwater fish."
+    ],
+    [
+      "Introduced and native",
+      "People move an introduced species beyond its native distribution, deliberately or accidentally. A local native occurs naturally in the receiving area. Introduction alone does not establish that a species has spread."
+    ],
+    [
+      "Native and introduced ranges",
+      "The areas where a species occurs naturally and where it has been introduced. The same fish species can be sampled in both."
+    ],
+    [
+      "Community / sympatric hosts",
+      "A community includes populations of different species. Sympatric hosts occur together in the same geographic area."
+    ],
+    [
+      "Reference group",
+      "The baseline for comparison. For example, introduced fish can be compared with the same species in its native range or with native fish living alongside them."
+    ],
+    [
+      "Comparator / native host",
+      "The comparator describes the role of the reference group, such as a native predator. The native host identifies the species. Lacerda et al. used two different native predators in the same comparison design."
+    ],
+    [
+      "Specialists / generalists",
+      "Host specificity describes the range of host species a parasite can use. Specialists use a narrow range and generalists a wider one. Either can occur in the fish’s native range."
+    ],
+    [
+      "No differentiation",
+      "The expert record does not distinguish specialists from generalists. The paper may still examine them separately. In Compare, “Any host specificity” means the selected analysis places no restriction on host specificity."
+    ],
+    [
+      "Original parasites / all origins",
+      "Sheath et al. counted a parasite as original if it was also recorded on the same host species in its native range. “All origins” includes locally acquired parasites as well."
+    ],
+    [
+      "Geographic origin",
+      "Where a parasite comes from. Roche et al. traced the origins of parasites recorded in Panama. Without a comparable survey in the fish’s native range, they could not estimate the proportion left behind."
+    ],
+    [
+      "Taxon / taxa",
+      "A taxon is a group of organisms, such as a species, genus or family. Taxa is the plural. Some records identify a parasite only to genus, so a count of taxa may differ from a count of confirmed species."
+    ],
+    [
+      "Parasite group",
+      "The taxon or set of taxa included in an analysis. An estimate for a single tapeworm species may differ from a summary covering all internal parasites."
+    ],
+    [
+      "Endoparasites",
+      "Parasites that live inside the host. Ectoparasites live on its outer surfaces. Lacerda et al. examined endoparasites only."
+    ],
+    [
+      "Tapeworms, eye flukes and nematodes",
+      "Tapeworms and eye flukes are flatworms. Nematodes are roundworms. Comparisons targeting these groups can lead to different conclusions."
+    ]
+  ],
+  "Measurements": [
+    [
+      "Parasitism / infestation",
+      "Parasitism describes the relationship between parasite and host. Infestation is the indicator used here for which parasites fish carry and how common or numerous those parasites are."
+    ],
+    [
+      "Performance",
+      "How well a host survives, grows or reproduces. The Roche and Lacerda studies used body condition as an indirect indicator of performance. The Sheath study examined parasite records without measuring host performance."
+    ],
+    [
+      "Richness",
+      "The number of distinct parasite taxa in a stated unit, such as one fish or a sample. Three worms of one species and two of another give a species richness of two."
+    ],
+    [
+      "Abundance",
+      "The number of individuals of a specified parasite species or group on or in one examined host. A fish carrying none has an abundance of zero."
+    ],
+    [
+      "Prevalence",
+      "The proportion of all examined hosts infected with a particular parasite. If 2 of 10 fish carry it, prevalence is 0.20 or 20%, regardless of how many each carries."
+    ],
+    [
+      "Mean abundance",
+      "The total count of a given parasite divided by the number of examined hosts, including uninfected hosts. Six worms among ten examined fish give 0.6 worms per fish."
+    ],
+    [
+      "Mean intensity",
+      "The average count among hosts infected with the parasite of interest. If only two fish carry all six worms, mean intensity is three worms per infected fish. With no infected hosts it is undefined."
+    ],
+    [
+      "Per fish / pooled sample",
+      "Per-fish richness counts distinct taxa on each host. Pooled richness counts each taxon once across the sample. Roche et al. found 3.1 species per introduced fish on average and 11 across all 40 introduced fish."
+    ],
+    [
+      "Infracommunity richness",
+      "The number of parasite species recorded in or on a single host. Lacerda et al. restricted this count to internal parasites."
+    ],
+    [
+      "Per population",
+      "Sheath et al. adjusted richness for study effort where needed. For each host species and range, they divided the recorded taxon count by the number of contributing studies or populations."
+    ],
+    [
+      "Sampling effort",
+      "How much observation or sampling went into a count. More intensive sampling can detect more species."
+    ],
+    [
+      "Community adjustment",
+      "Sheath et al. compared one introduced fish species with a community of native fish. They adjusted the native richness measure for the number of native host species in that community."
+    ],
+    [
+      "Organ–site combination",
+      "One host organ group at one sampling site. Roche et al. examined five organ groups at five sites. Several comparisons can include the same fish."
+    ],
+    [
+      "Body condition",
+      "A measure of body weight relative to length. The studies use it to approximate host performance. Roche and Lacerda calculated condition on different scales."
+    ],
+    [
+      "Relative condition",
+      "Lacerda et al. divided a fish’s observed weight by the weight predicted for its length. A ratio of 1 means the fish weighs exactly as much as predicted."
+    ],
+    [
+      "Residual condition",
+      "Roche et al. subtracted gonad weight and fitted log weight against log length separately for each fish species. The residual is observed minus predicted log weight. Zero means the two agree."
+    ]
+  ],
+  "Statistics": [
+    [
+      "Association / causation",
+      "An association means two variables vary together. A causal effect concerns how changing one would change the other. Fish in poor condition might be more susceptible to infection, so the observed association alone cannot establish the direction of cause."
+    ],
+    [
+      "Regression",
+      "A model of how an outcome, called the response, varies with one or more predictors. A model can account for measured differences such as fish length or sampling site."
+    ],
+    [
+      "Slope / reference slope",
+      "A slope gives the change in the fitted response per unit of a predictor. Sheath et al. used 1 as the reference for equal scaling and tested 0 separately for a flat relationship. A slope of 1 alone does not prove equal values."
+    ],
+    [
+      "Null hypothesis",
+      "The statistical claim a test evaluates. In Sheath’s regressions, testing whether a slope differs from 1 asks a different question from testing whether it differs from 0."
+    ],
+    [
+      "95% confidence interval (CI)",
+      "With repeated sampling under the model, intervals built this way would cover the true parameter about 95% of the time. A wide interval signals imprecision."
+    ],
+    [
+      "p-value",
+      "Under the specified null model, the chance of a result at least as extreme as the observed one. It does not measure the size of an effect."
+    ],
+    [
+      "Significance / unresolved",
+      "Statistical significance concerns a particular test and threshold. “Unresolved” means the evidence leaves a prediction open. Even a significant result for one parasite can leave overall infestation unresolved."
+    ],
+    [
+      "Mann–Whitney U",
+      "A test that compares two independent samples using ranks. Lacerda et al. compared parasite counts on fish from different host species. Sheath et al. compared summaries of richness per population across ranges."
+    ],
+    [
+      "Main effect / interaction",
+      "A main effect is a term for one predictor in a model. An interaction allows the relationship with one predictor to depend on another. A host-by-burden interaction can test whether the slopes differ between hosts."
+    ],
+    [
+      "Separate tests",
+      "A significant result in one group and a non-significant result in another do not establish that the groups differ. Test the contrast directly."
+    ],
+    [
+      "Permutation MANOVA",
+      "A multivariate analysis of variance that uses permutations to assess group differences across several outcomes together. Roche et al. analysed organ groups together while accounting for sampling site."
+    ],
+    [
+      "ANCOVA",
+      "Analysis of covariance examines a continuous outcome using both group membership and numeric predictors. Roche et al. modelled body condition separately for each host species while accounting for site."
+    ],
+    [
+      "Poisson and quasi-Poisson regression",
+      "Poisson regression models counts. Quasi-Poisson regression allows the variance to differ from the mean. Lacerda et al. used the former for richness and the latter for parasite abundance."
+    ],
+    [
+      "Model selection / not retained",
+      "Model selection determines which predictors to keep. A predictor omitted from the selected model may still have an effect."
+    ],
+    [
+      "Outlier",
+      "An observation far from the main pattern. Removing one may change a fitted estimate and its uncertainty."
+    ],
+    [
+      "Descriptive result",
+      "A summary of observed data, such as a mean. A test reported for a different outcome cannot be assigned to that mean."
+    ]
+  ],
+  "Reading the evidence": [
+    [
+      "Hypothesis · H",
+      "The scientific claim or prediction. A question may be explicit in the paper or reconstructed from the authors’ analyses."
+    ],
+    [
+      "Operationalization · O",
+      "How researchers turn a prediction into a test. They select what to measure, which observations to include, the units and the method of analysis."
+    ],
+    [
+      "Context · C",
+      "Ecological setting, host species, sampling conditions and design features that shape interpretation."
+    ],
+    [
+      "Evidence · E",
+      "The reported finding and its uncertainty. Consider what the comparison can establish before interpreting it as evidence about enemy release."
+    ],
+    [
+      "Hypothesis meaning",
+      "What would count as release, for which hosts and against which baseline. In Sheath, restricting the count to original parasites changes the claim even when the measure remains richness."
+    ],
+    [
+      "Measurement",
+      "The variable and unit used to describe an outcome. Counting species and counting individual parasites measure different aspects of infestation for the same host comparison."
+    ],
+    [
+      "Unit and denominator",
+      "The unit identifies what a value describes, such as a fish or a population. The denominator identifies what a total is divided by. Mean abundance includes every examined fish, while mean intensity includes only infected fish."
+    ],
+    [
+      "Analysis and data selection",
+      "How researchers select observations and evaluate a prediction. Sheath’s displayed all-origin regression excludes one outlier. This choice can affect the fitted slope independently of which parasites count."
+    ],
+    [
+      "Proxy",
+      "An indirect measure of an outcome that is difficult to observe. Body condition can give clues about host performance without directly measuring survival or reproduction."
+    ],
+    [
+      "Direct and indirect evidence",
+      "Direct evidence addresses the specified comparison, even if the answer remains uncertain. Indirect evidence bears on it through a proxy or an incomplete comparison. A related observation can supply context without testing a prediction."
+    ],
+    [
+      "Expert rating",
+      "An expert judgement about a study and a sub-hypothesis. Several questions can share one rating even when their results differ. A blank means no rating is linked to that question."
+    ],
+    [
+      "Supported / Questioned / Undecided",
+      "Supported means experts judged the evidence to favour the prediction. Questioned means they judged it to challenge the prediction. Undecided leaves it open. These ratings apply to the study’s coded comparison."
+    ],
+    [
+      "Authors’ interpretation",
+      "The explanation the paper’s authors give for their findings. It may draw on several results and cover a broader question than one analysis."
+    ],
+    [
+      "Our assessment",
+      "Our reading of a single analysis. We explain whether the finding favours the prediction, points against it or leaves it open. We also identify limits such as imprecise estimates or a missing comparison."
+    ],
+    [
+      "Study, question and analysis",
+      "A study can ask several questions. A single question can have multiple analyses, for example when researchers estimate prevalence and mean intensity for the same parasite."
+    ],
+    [
+      "Shared samples",
+      "Analyses can reuse the same fish. Roche et al. measured richness and abundance in the same hosts. These results cannot be counted as independent studies."
+    ]
+  ]
+}

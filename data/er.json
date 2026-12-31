@@ -1,0 +1,1250 @@
+{
+  "version": "1.1",
+  "comparisonFramework": {
+    "designs": {
+      "HAI": {
+        "reference": "across_ranges",
+        "indicator": "infestation",
+        "question": "Do fish carry fewer parasites in their introduced range than in their native range?"
+      },
+      "ANI": {
+        "reference": "local_natives",
+        "indicator": "infestation",
+        "question": "Do introduced fish carry fewer parasites than local native fish?"
+      },
+      "P HA": {
+        "reference": "across_ranges",
+        "indicator": "performance",
+        "question": "Is the negative association between parasitism and host condition weaker in the introduced range?"
+      },
+      "P AN": {
+        "reference": "local_natives",
+        "indicator": "performance",
+        "question": "Is the negative association between parasitism and condition weaker in introduced fish than in local natives?"
+      }
+    },
+    "labels": {
+      "reference": {
+        "across_ranges": "Same species across ranges",
+        "local_natives": "Introduced fish and local natives",
+        "none": "Related observations"
+      },
+      "indicator": {"infestation": "Parasitism", "performance": "Host performance"},
+      "method": {
+        "effort_adjusted_regression": "Regression adjusted for study effort",
+        "community_adjusted_regression": "Regression adjusted for native community size",
+        "mann_whitney": "Mann–Whitney test",
+        "origin_review": "Review of parasite origins",
+        "permutation_manova": "Permutation MANOVA",
+        "descriptive_summary": "Descriptive summary",
+        "separate_ancovas": "Separate ANCOVAs by host species",
+        "poisson_glz": "Poisson regression",
+        "quasi_poisson_glz": "Quasi-Poisson regression",
+        "condition_glm": "Linear model of relative body condition"
+      },
+      "target": {
+        "original": "Loss of original parasites",
+        "burden": "Parasite burden",
+        "harm": "Harm to hosts",
+        "acquisition": "Acquisition of local parasites",
+        "success": "Invasion success"
+      },
+      "comparator": {
+        "conspecifics": "The same species in its native range",
+        "native_competitor": "A native competitor",
+        "native_community": "The local native fish community",
+        "native_predator": "A native predator",
+        "none": "No direct comparison"
+      },
+      "origin": {"native_range": "Native-range taxa only", "any": "All origins", "local": "Local parasites"},
+      "specificity": {"unrestricted": "Any host specificity", "specialists": "Host specialists", "generalists": "Host generalists"},
+      "measure": {
+        "species_richness": "Parasite species richness",
+        "genus_richness": "Parasite genus richness",
+        "abundance": "Parasite abundance",
+        "prevalence": "Prevalence",
+        "intensity": "Mean intensity",
+        "relative_condition": "Relative condition (weight ratio)",
+        "residual_condition": "Body condition (log-weight residual)",
+        "parasite_origin": "Parasite origin",
+        "parasite_exchange": "Shared parasite records",
+        "invasion_success": "Establishment or spread"
+      },
+      "unit": {
+        "population": "Per population",
+        "fish": "All examined fish",
+        "infected_fish": "Infected fish only",
+        "sample": "Pooled host sample",
+        "community": "Fish community",
+        "species": "Host species"
+      }
+    }
+  },
+  "hypothesis": {
+    "id": "ER",
+    "statement": "Introduced hosts may benefit from escaping natural enemies. Losing original parasites, experiencing less parasitism and suffering less harm are distinct predictions. Each could matter for establishment or spread.",
+    "sources": ["Roche et al. (2010), pp. 1525–1526, Introduction", "Lacerda et al. (2013), p. 280, predictions and p. 286, Discussion", "Sheath et al. (2015), pp. 2240–2243, Discussion"],
+    "nodes": {
+      "introduction": "Introduction into a new range",
+      "original": "Are fewer native-range parasites recorded on introduced hosts?",
+      "acquisition": "Have introduced hosts acquired local parasites?",
+      "burden": "Do introduced hosts experience less parasitism than the reference group?",
+      "harm": "Is parasitism less detrimental to introduced hosts?",
+      "success": "Does enemy release increase establishment or spread?"
+    },
+    "links": [
+      {"from": "introduction", "to": "original", "proposedRelation": "Some native-range parasites may be left behind."},
+      {"from": "introduction", "to": "acquisition", "proposedRelation": "Hosts may encounter local parasites."},
+      {"from": "original", "to": "burden", "proposedRelation": "Losses may reduce total parasitism."},
+      {"from": "acquisition", "to": "burden", "proposedRelation": "New infections may offset losses."},
+      {
+        "from": "burden",
+        "to": "harm",
+        "proposedRelation": "Lower exposure may reduce total harm, even at constant harm per parasite."
+      },
+      {"from": "harm", "to": "success", "proposedRelation": "Better host performance may promote establishment or spread."}
+    ]
+  },
+  "studies": {
+    "S": {
+      "citation": "Sheath et al. (2015)",
+      "doi": "10.1007/s10530-015-0857-8",
+      "design": "Field surveys and literature synthesis",
+      "region": "England and Wales and native ranges",
+      "coverage": "Recorded parasite taxa excluding myxosporidia, with incomplete species identification (p. 2238).",
+      "samples": {
+        "survey": {
+          "description": "Introduced populations of seven freshwater fish species. Surveys in 2005–2013 supplemented with literature records.",
+          "source": "pp. 2237–2238, Table 1 and Data collection"
+        },
+        "home": {
+          "description": "Native-range literature records for the same seven host species.",
+          "source": "pp. 2237–2238, Table 1 and Data collection"
+        },
+        "local": {
+          "description": "Sympatric native communities with comparative records for five introduced species.",
+          "source": "pp. 2239–2241, Results and Table 3"
+        }
+      }
+    },
+    "R": {
+      "citation": "Roche et al. (2010)",
+      "doi": "10.1016/j.ijpara.2010.05.007",
+      "design": "Observational field survey",
+      "region": "Panama Canal watershed",
+      "coverage": "Metazoan parasites across five organ groups (p. 1526).",
+      "samples": {
+        "tilapia": {
+          "description": "40 introduced Oreochromis niloticus at five sites in March–April 2007.",
+          "source": "p. 1526, Materials and methods"
+        },
+        "native": {
+          "nativeComparator": "Vieja maculicauda",
+          "description": "40 native Vieja maculicauda at the same five sites and dates.",
+          "source": "p. 1526, Materials and methods"
+        }
+      }
+    },
+    "L": {
+      "citation": "Lacerda et al. (2013)",
+      "doi": "10.1007/s00436-012-3135-z",
+      "design": "Observational field survey with historical local comparators",
+      "region": "Tocantins and Paraná basins, Brazil",
+      "coverage": "Endoparasites only (p. 280, Sampling).",
+      "samples": {
+        "tocantins": {"description": "24 native-range Cichla piquiti, Lajeado reservoir, October 2009.", "source": "p. 280, Sampling"},
+        "parana": {"description": "27 introduced Cichla piquiti, Itaipu reservoir, March 2010.", "source": "p. 280, Sampling"},
+        "hoplias": {
+          "nativeComparator": "Hoplias malabaricus",
+          "description": "27 native Hoplias malabaricus from earlier Paraná samples.",
+          "source": "p. 280, Sampling"
+        },
+        "raphiodon": {
+          "nativeComparator": "Raphiodon vulpinus",
+          "description": "27 native Raphiodon vulpinus from earlier Paraná samples.",
+          "source": "p. 280, Sampling"
+        }
+      }
+    }
+  },
+  "expertAnnotations": {
+    "135": {"study": "R", "code": "ANI", "verdict": "Supported", "enemyDifferentiation": "no differentiation"},
+    "136": {"study": "R", "code": "P AN", "verdict": "Supported", "enemyDifferentiation": "no differentiation"},
+    "182": {"study": "L", "code": "ANI", "verdict": "Undecided", "enemyDifferentiation": "no differentiation"},
+    "183": {"study": "L", "code": "HAI", "verdict": "Questioned", "enemyDifferentiation": "no differentiation"},
+    "184": {"study": "L", "code": "P HA", "verdict": "Supported", "enemyDifferentiation": "no differentiation"},
+    "241": {"study": "S", "code": "HAI", "verdict": "Supported", "enemyDifferentiation": "no differentiation"}
+  },
+  "questions": {
+    "S1": {
+      "study": "S",
+      "expertRow": 241,
+      "H": {
+        "text": "Are fewer parasite species from the native range recorded after introduction?",
+        "formulation": "reconstructed",
+        "source": "p. 2238, Data analyses, first comparison"
+      },
+      "C": {
+        "samples": ["survey", "home"],
+        "detail": "Seven host species. Study effort differs between ranges.",
+        "source": "pp. 2237–2238, Table 1 and Data collection"
+      },
+      "authors": {"text": "The low overlap is consistent with partial enemy release.", "source": "p. 2240, Discussion, first paragraph"},
+      "analyses": [
+        {
+          "id": "S1.richness",
+          "question": "How many native-range parasite species were recorded after introduction?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "original",
+          "reference": "across_ranges",
+          "scope": {"origin": "native_range", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "population",
+            "method": "effort_adjusted_regression",
+            "detail": "Divide taxon counts by studies or populations in each range. Compare the fitted slope with 1 under the authors’ criterion.",
+            "source": "pp. 2238–2239, Data analyses"
+          },
+          "E": {
+            "observation": "The 95% interval falls below 1. The authors also report 8.5% overlap in pooled native-range species records.",
+            "source": "p. 2239, Results, first paragraph and p. 2240, Fig. 1a",
+            "estimates": [
+              {
+                "statistic": "slope",
+                "group": "introduced_on_native",
+                "value": 0.22,
+                "ci95": [-0.24,0.67],
+                "nullValue": 1
+              },
+              {
+                "statistic": "overlap_percent",
+                "group": "pooled_records",
+                "value": 8.5,
+                "source": "p. 2239, Results and p. 2237, Table 1"
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "resolved_contrast",
+              "reason": "The authors’ test supports reduced representation of native-range taxa under this operational definition.",
+              "limitations": ["A slope is not a retention fraction. A test of slope alone does not establish a lower mean for every host.", "Overlap identifies shared records, with uncertain detection and transmission history."]
+            }
+          }
+        }
+      ]
+    },
+    "S2": {
+      "study": "S",
+      "expertRow": 241,
+      "H": {
+        "text": "Is overall parasite species richness lower after introduction when all origins count?",
+        "formulation": "reconstructed",
+        "source": "pp. 2238–2239, Data analyses"
+      },
+      "C": {
+        "samples": ["survey", "home"],
+        "detail": "The displayed slope excludes Leucaspius delineatus. The authors also examined the full sample.",
+        "source": "p. 2239, Results, all-origin analysis"
+      },
+      "authors": {
+        "text": "The authors interpret acquisition as offsetting losses in mean parasite numbers per population.",
+        "source": "p. 2242, Discussion, paragraph on acquisition"
+      },
+      "analyses": [
+        {
+          "id": "S2.richness",
+          "question": "Does richness fall when parasites of all origins count?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "population",
+            "method": "effort_adjusted_regression",
+            "detail": "Divide taxon counts by studies or populations in each range. Compare the fitted slope with 1 under the authors’ criterion.",
+            "source": "pp. 2238–2239, Data analyses",
+            "selection": "Excludes Leucaspius delineatus for the reported estimate."
+          },
+          "E": {
+            "observation": "The interval includes 1. Including the outlier also yielded a non-significant result.",
+            "source": "p. 2239, Results, all-origin analysis and p. 2240, Fig. 1b",
+            "estimates": [
+              {
+                "statistic": "slope",
+                "group": "introduced_on_native",
+                "value": 0.21,
+                "ci95": [-0.81,1.22],
+                "nullValue": 1
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "unresolved_contrast",
+              "reason": "The point estimate lies below 1, but the interval leaves the prediction unresolved.",
+              "limitations": ["The displayed estimate uses six species. Overlapping intervals or different significance decisions do not test a difference between analyses."]
+            }
+          }
+        }
+      ]
+    },
+    "S3": {
+      "study": "S",
+      "expertRow": null,
+      "H": {
+        "text": "Are fewer specialist parasites recorded after introduction?",
+        "formulation": "reconstructed",
+        "source": "pp. 2236, 2239, Introduction and Data analyses"
+      },
+      "C": {
+        "samples": ["survey", "home"],
+        "detail": "Host specificity and attachment site are separate classifications.",
+        "source": "pp. 2238–2239, Data analyses"
+      },
+      "authors": {
+        "text": "Some retained monogeneans have relatively high host specificity.",
+        "source": "p. 2240, Discussion, first paragraph"
+      },
+      "analyses": [
+        {
+          "id": "S3.original",
+          "question": "Were fewer native-range specialists recorded after introduction?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "original",
+          "reference": "across_ranges",
+          "scope": {"origin": "native_range", "specificity": "specialists", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "population",
+            "method": "mann_whitney",
+            "detail": "Compare specialist species counts per population across ranges.",
+            "source": "p. 2239, Data analyses"
+          },
+          "E": {
+            "observation": "Fewer original specialist species were recorded per population in the introduced range.",
+            "source": "p. 2239, Results and p. 2237, Table 1",
+            "estimates": [
+              {"statistic": "Z", "group": "across_ranges", "value": -2.86},
+              {"statistic": "p", "group": "across_ranges", "value": 0.01, "relation": "lt"}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "resolved_contrast",
+              "reason": "The reported comparison supports a reduction within the specialist subset.",
+              "limitations": ["A stronger reduction in specialists than generalists would require a separate contrast."]
+            }
+          }
+        },
+        {
+          "id": "S3.all",
+          "question": "Were fewer specialists recorded when all origins counted?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "specialists", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "population",
+            "method": "mann_whitney",
+            "detail": "Compare specialist species counts per population regardless of origin.",
+            "source": "p. 2239, Data analyses"
+          },
+          "E": {
+            "observation": "The authors report no significant difference for specialists when all origins are included.",
+            "source": "p. 2239, Results and p. 2241, Table 2",
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "unclear",
+              "basis": "unresolved_contrast",
+              "reason": "The reported test leaves the directional prediction open.",
+              "limitations": ["The paper groups several tests in one statement."]
+            }
+          }
+        }
+      ]
+    },
+    "S4": {
+      "study": "S",
+      "expertRow": null,
+      "H": {
+        "text": "Do introduced fish have lower parasite richness than sympatric natives?",
+        "formulation": "reconstructed",
+        "source": "p. 2239, Data analyses"
+      },
+      "C": {
+        "samples": ["survey", "local"],
+        "detail": "Two introduced species lacked native comparators.",
+        "source": "p. 2239, Results, final paragraph"
+      },
+      "authors": {
+        "text": "The authors report similar richness and caution that statistical power is limited.",
+        "source": "p. 2242, Discussion"
+      },
+      "analyses": [
+        {
+          "id": "S4.richness",
+          "question": "Do introduced fish host fewer parasite species than the local native community?",
+          "indicator": "infestation",
+          "comparator": "native_community",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "population",
+            "method": "community_adjusted_regression",
+            "detail": "Correct the native community measure for host species count and compare the slope with 1.",
+            "source": "p. 2239, Data analyses"
+          },
+          "E": {
+            "observation": "The estimated slope has a wide interval spanning 1.",
+            "source": "p. 2240, Results, first paragraph",
+            "estimates": [
+              {
+                "statistic": "slope",
+                "group": "introduced_on_native",
+                "value": 0.51,
+                "ci95": [-2.56,3.58],
+                "nullValue": 1
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "unresolved_contrast",
+              "reason": "The data allow a broad range of slopes.",
+              "limitations": ["Only five introduced host species had comparators. Use the text estimate because the Fig. 2 fit statistics appear inconsistent."]
+            }
+          }
+        }
+      ]
+    },
+    "S5": {
+      "study": "S",
+      "expertRow": null,
+      "H": {
+        "text": "Are local parasites acquired by introduced hosts, and is there evidence of spillover?",
+        "formulation": "contextual",
+        "source": "p. 2236, Introduction"
+      },
+      "C": {
+        "samples": ["survey", "local"],
+        "detail": "Shared parasite records in sympatric communities.",
+        "source": "p. 2241, Table 3"
+      },
+      "authors": {
+        "text": "The authors infer acquisition of local generalists and report no detected spillover.",
+        "source": "p. 2240, Discussion, second paragraph"
+      },
+      "analyses": [
+        {
+          "id": "S5.exchange",
+          "question": "Which parasites do introduced and local fish share?",
+          "indicator": null,
+          "comparator": "none",
+          "target": "acquisition",
+          "reference": "none",
+          "scope": {"origin": "local", "specificity": "generalists", "taxon": null},
+          "expected": "none",
+          "O": {
+            "measure": "parasite_exchange",
+            "unit": "community",
+            "method": "origin_review",
+            "detail": "Assess which shared parasites are local or introduced.",
+            "source": "pp. 2238–2240, Data collection and Discussion"
+          },
+          "E": {
+            "observation": "Seven shared parasites were described as local generalists.",
+            "source": "p. 2240, Discussion, second paragraph",
+            "estimates": [
+              {"statistic": "shared_taxa", "group": "local_generalists", "value": 7}
+            ],
+            "assessment": {
+              "relevance": "contextual",
+              "pattern": "not_applicable",
+              "basis": "context_only",
+              "reason": "Acquisition helps explain how escape and overall richness can diverge.",
+              "limitations": ["Transmission direction and spillback were not established by shared records."]
+            }
+          }
+        }
+      ]
+    },
+    "R1": {
+      "study": "R",
+      "expertRow": null,
+      "H": {
+        "text": "Did introduced tilapia escape parasites from their native range?",
+        "formulation": "reconstructed",
+        "source": "p. 1527, Discussion, first paragraph"
+      },
+      "C": {
+        "samples": ["tilapia"],
+        "detail": "Only Panama was sampled. African parasitism was discussed using earlier sources.",
+        "source": "pp. 1526–1527, Methods and Discussion"
+      },
+      "authors": {
+        "text": "The authors interpret the observed origins as escape from native parasites.",
+        "source": "p. 1527, Discussion, first paragraph"
+      },
+      "analyses": [
+        {
+          "id": "R1.origin",
+          "question": "Where did the parasites recorded on introduced tilapia originate?",
+          "indicator": null,
+          "comparator": "none",
+          "target": "original",
+          "reference": "none",
+          "scope": {"origin": "native_range", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "parasite_origin",
+            "unit": "sample",
+            "method": "origin_review",
+            "detail": "Identify the origins of metazoan parasite species recovered from introduced tilapia.",
+            "source": "p. 1526, Materials and methods"
+          },
+          "E": {
+            "observation": "One of eleven recorded species was of African origin.",
+            "source": "p. 1527, Table 2 and Discussion",
+            "estimates": [
+              {"statistic": "species_count", "group": "african_origin", "value": 1},
+              {"statistic": "species_count", "group": "all_recorded", "value": 11}
+            ],
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "This composition is compatible with escape, but there is no matched native-range baseline.",
+              "limitations": ["The denominator is the set found in Panama. A proportion lost cannot be calculated."]
+            }
+          }
+        }
+      ]
+    },
+    "R2": {
+      "study": "R",
+      "expertRow": 135,
+      "H": {
+        "text": "Do introduced tilapia harbour fewer parasite species than the native competitor?",
+        "formulation": "reconstructed",
+        "source": "p. 1526, Introduction, final paragraph"
+      },
+      "C": {
+        "samples": ["tilapia", "native"],
+        "detail": "Both hosts share habitat and have overlapping diets.",
+        "source": "p. 1526, Introduction and Methods"
+      },
+      "authors": {
+        "text": "Introduced tilapia had lower richness at both observed scales.",
+        "source": "p. 1529, Discussion, paragraph starting “At one level”"
+      },
+      "analyses": [
+        {
+          "id": "R2.richness",
+          "question": "Do individual tilapia carry fewer parasite species than native fish?",
+          "indicator": "infestation",
+          "comparator": "native_competitor",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "fish",
+            "method": "permutation_manova",
+            "detail": "Compare organ-group responses by host and site using 9,999 permutations.",
+            "source": "p. 1526, Materials and methods"
+          },
+          "E": {
+            "observation": "Mean richness per fish was lower in introduced hosts. The host term was significant in the organ-group analysis.",
+            "source": "pp. 1526–1527, Results and p. 1528, Fig. 1",
+            "estimates": [
+              {"statistic": "mean_species", "group": "introduced", "value": 3.1, "source": "p. 1526, Table 1, Mean no. species"},
+              {"statistic": "mean_species", "group": "native", "value": 7.6, "source": "p. 1526, Table 1, Mean no. species"},
+              {"statistic": "F", "group": "host_by_organ_profile", "value": 26.1},
+              {"statistic": "p", "group": "host_by_organ_profile", "value": 0.0001}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "resolved_contrast",
+              "reason": "The organ-group analysis and descriptive direction support lower richness for this pair.",
+              "limitations": ["The F(1,70) test concerns the multivariate response. The pooled totals and simple per-fish means are descriptive."]
+            }
+          }
+        },
+        {
+          "id": "R2.pooled",
+          "question": "How many parasite species were found across each host sample?",
+          "indicator": "infestation",
+          "comparator": "native_competitor",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "sample",
+            "method": "descriptive_summary",
+            "detail": "Count distinct parasite species across the 40 fish in each host sample.",
+            "source": "p. 1526, Table 1 caption"
+          },
+          "E": {
+            "observation": "Eleven species were recorded on introduced fish and 25 on native fish.",
+            "source": "p. 1526, Table 1, Total no. species",
+            "estimates": [
+              {"statistic": "species_count", "group": "introduced", "value": 11},
+              {"statistic": "species_count", "group": "native", "value": 25}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "descriptive_only",
+              "reason": "The observed totals follow the prediction. This pooled summary has no separate inferential test.",
+              "limitations": ["These observations come from the same fish as the per-fish analysis."]
+            }
+          }
+        }
+      ]
+    },
+    "R3": {
+      "study": "R",
+      "expertRow": 135,
+      "H": {
+        "text": "Do introduced tilapia carry fewer individual parasites than the native competitor?",
+        "formulation": "reconstructed",
+        "source": "p. 1526, Introduction and p. 1529, Discussion"
+      },
+      "C": {
+        "samples": ["tilapia", "native"],
+        "detail": "Both hosts share habitat and have overlapping diets.",
+        "source": "p. 1526, Introduction and Methods"
+      },
+      "authors": {
+        "text": "The authors infer lower abundance despite possible compensation by remaining species.",
+        "source": "p. 1529, Discussion, paragraph starting “This escape”"
+      },
+      "analyses": [
+        {
+          "id": "R3.abundance",
+          "question": "Do introduced tilapia carry fewer individual parasites?",
+          "indicator": "infestation",
+          "comparator": "native_competitor",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "permutation_manova",
+            "detail": "Compare organ-group responses by host and site using 9,999 permutations.",
+            "source": "p. 1526, Materials and methods"
+          },
+          "E": {
+            "observation": "Native fish had higher abundance in 23 of 25 organ-by-site combinations. The host term was significant.",
+            "source": "p. 1527, Results and p. 1528, Fig. 2",
+            "estimates": [
+              {"statistic": "combinations", "group": "native_higher", "value": 23},
+              {"statistic": "combinations", "group": "total", "value": 25},
+              {"statistic": "F", "group": "host_by_organ_profile", "value": 70.8},
+              {"statistic": "p", "group": "host_by_organ_profile", "value": 0.0001}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "resolved_contrast",
+              "reason": "The host comparison supports lower parasite counts for introduced hosts.",
+              "limitations": ["The host contrast varied by site. The F(1,70) statistic measures a test result, not harm or effect magnitude."]
+            }
+          }
+        }
+      ]
+    },
+    "R4": {
+      "study": "R",
+      "expertRow": 136,
+      "H": {
+        "text": "Is the negative association between parasite abundance and condition weaker in introduced fish?",
+        "formulation": "reconstructed",
+        "source": "p. 1526, Introduction and p. 1529, Discussion"
+      },
+      "C": {
+        "samples": ["tilapia", "native"],
+        "detail": "Separate analyses by species, with site and parasite group considered.",
+        "source": "p. 1526, Materials and methods"
+      },
+      "authors": {
+        "text": "The authors propose a relative advantage for tilapia and describe heterogeneous impacts in native hosts.",
+        "source": "p. 1529, Discussion, paragraphs on host condition and heterogeneity"
+      },
+      "analyses": [
+        {
+          "id": "R4.condition",
+          "question": "Is parasite abundance less negatively associated with condition in tilapia than in their native competitor?",
+          "indicator": "performance",
+          "comparator": "native_competitor",
+          "target": "harm",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "weaker_negative",
+          "O": {
+            "measure": "residual_condition",
+            "unit": "fish",
+            "method": "separate_ancovas",
+            "detail": "Use species-specific residuals of log gonad-adjusted weight on log length. Fit separate ANCOVAs by species.",
+            "source": "p. 1526, Materials and methods"
+          },
+          "E": {
+            "observation": "Neither main effect met the 0.05 threshold. The native site-by-parasite-group interaction was significant.",
+            "source": "p. 1527, Results, paragraph on host condition and p. 1529, Table 3",
+            "estimates": [
+              {"statistic": "p", "group": "introduced_main", "value": 0.43},
+              {"statistic": "p", "group": "native_main", "value": 0.057},
+              {"statistic": "p", "group": "native_site_by_parasite_group", "value": 0.002}
+            ],
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "Separate models do not provide the required between-species contrast. The reported interaction is within native fish.",
+              "limitations": ["Condition is a performance proxy. Table 3 flags two collinear comparisons, so the authors’ summary should not be reconstructed by counting cells."]
+            }
+          }
+        }
+      ]
+    },
+    "L1": {
+      "study": "L",
+      "expertRow": 183,
+      "H": {
+        "text": "Do introduced Cichla piquiti harbour fewer endoparasites than native-range conspecifics?",
+        "formulation": "explicit",
+        "source": "p. 280, Introduction, final paragraph"
+      },
+      "C": {
+        "samples": ["parana", "tocantins"],
+        "detail": "One reservoir per range, sampled in different months.",
+        "source": "p. 280, Sampling"
+      },
+      "authors": {
+        "text": "The authors found little evidence for release in richness and questioned richness as a sole indicator.",
+        "source": "pp. 284–285, Discussion, Biogeographical scale"
+      },
+      "analyses": [
+        {
+          "id": "L1.richness",
+          "question": "Do individual peacock bass carry fewer endoparasite taxa in the invaded basin?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "fish",
+            "method": "poisson_glz",
+            "detail": "Model per-fish richness using length, condition and locality.",
+            "source": "pp. 281–282, Data analyses"
+          },
+          "E": {
+            "observation": "No significant predictors of per-fish richness were identified.",
+            "source": "p. 282, Results, infracommunity richness and p. 284, Fig. 2a",
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "unclear",
+              "basis": "unresolved_contrast",
+              "reason": "The model does not resolve a lower richness in the invaded basin.",
+              "limitations": ["The two larval taxa could not be confidently matched to species across basins (p. 282)."]
+            }
+          }
+        },
+        {
+          "id": "L1.pooled",
+          "question": "How many endoparasite taxa were recorded in each basin?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": null},
+          "expected": "lower",
+          "O": {
+            "measure": "species_richness",
+            "unit": "sample",
+            "method": "descriptive_summary",
+            "detail": "Count analysed taxa in each basin after excluding the accidental record.",
+            "source": "p. 282, Results, first paragraph"
+          },
+          "E": {
+            "observation": "Each basin had seven analysed taxa. Five were treated as shared.",
+            "source": "p. 282, Results and p. 283, Table 1",
+            "estimates": [
+              {"statistic": "taxa_count", "group": "introduced", "value": 7},
+              {"statistic": "taxa_count", "group": "native", "value": 7}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "equal_observed",
+              "basis": "descriptive_only",
+              "reason": "The observed totals are equal. Population equivalence was not tested.",
+              "limitations": ["Sampling and taxonomic uncertainty limit the comparison."]
+            }
+          }
+        },
+        {
+          "id": "L1.nematode",
+          "question": "Is Contracaecum less abundant in the invaded basin?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Contracaecum sp."},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "quasi_poisson_glz",
+            "detail": "Compare abundance across basins with host condition in the model.",
+            "source": "pp. 281–282, Data analyses"
+          },
+          "E": {
+            "observation": "Contracaecum was more abundant in the native basin in the reported condition model.",
+            "source": "p. 282, Results, condition model of parasite abundance and p. 284, Fig. 2f",
+            "estimates": [
+              {"statistic": "t", "group": "locality", "value": 3.96},
+              {"statistic": "p", "group": "locality", "value": 0.001, "relation": "lt"}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "resolved_contrast",
+              "reason": "This taxon-specific result supports lower abundance in the introduced range.",
+              "limitations": ["The finding is limited to this taxon and model."]
+            }
+          }
+        },
+        {
+          "id": "L1.prevalence",
+          "question": "What proportion of fish carry the tapeworm in each basin?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "exploratory": true,
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Sciadocephalus megalodiscus"},
+          "expected": "lower",
+          "O": {
+            "measure": "prevalence",
+            "unit": "fish",
+            "method": "descriptive_summary",
+            "detail": "Proportion of all examined fish infected.",
+            "source": "p. 280, Sampling"
+          },
+          "E": {
+            "observation": "Reported prevalence was lower in the introduced sample.",
+            "source": "p. 283, Table 1, Sciadocephalus megalodiscus rows and 95% confidence limits",
+            "estimates": [
+              {
+                "statistic": "prevalence",
+                "group": "introduced",
+                "value": 0.11,
+                "ci95": [0.03,0.29]
+              },
+              {
+                "statistic": "prevalence",
+                "group": "native",
+                "value": 0.58,
+                "ci95": [0.37,0.77]
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "descriptive_only",
+              "reason": "This exploratory reading compares table estimates. The reported intervals apply to individual groups.",
+              "limitations": ["Few introduced hosts were infected. These summaries share observations and cannot establish a between-range effect."]
+            }
+          }
+        },
+        {
+          "id": "L1.intensity",
+          "question": "How many tapeworms does an infected fish carry on average?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "exploratory": true,
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Sciadocephalus megalodiscus"},
+          "expected": "lower",
+          "O": {
+            "measure": "intensity",
+            "unit": "infected_fish",
+            "method": "descriptive_summary",
+            "detail": "Mean number of worms among infected fish only.",
+            "source": "p. 280, Sampling"
+          },
+          "E": {
+            "observation": "Reported intensity was higher in the introduced sample.",
+            "source": "p. 283, Table 1, Sciadocephalus megalodiscus rows and 95% confidence limits",
+            "estimates": [
+              {
+                "statistic": "intensity",
+                "group": "introduced",
+                "value": 81,
+                "ci95": [1,160.67]
+              },
+              {
+                "statistic": "intensity",
+                "group": "native",
+                "value": 11,
+                "ci95": [6.21,19.37]
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "opposite",
+              "basis": "descriptive_only",
+              "reason": "This exploratory reading compares table estimates. The reported intervals apply to individual groups.",
+              "limitations": ["Few introduced hosts were infected. These summaries share observations and cannot establish a between-range effect."]
+            }
+          }
+        },
+        {
+          "id": "L1.abundance",
+          "question": "How many tapeworms are there per fish when uninfected fish are included?",
+          "indicator": "infestation",
+          "comparator": "conspecifics",
+          "exploratory": true,
+          "target": "burden",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Sciadocephalus megalodiscus"},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "descriptive_summary",
+            "detail": "Mean number of worms across all examined fish, including zeros.",
+            "source": "p. 280, Sampling"
+          },
+          "E": {
+            "observation": "Reported abundance was higher in the introduced sample.",
+            "source": "p. 283, Table 1, Sciadocephalus megalodiscus rows and 95% confidence limits",
+            "estimates": [
+              {
+                "statistic": "abundance",
+                "group": "introduced",
+                "value": 9,
+                "ci95": [0.04,44.48]
+              },
+              {
+                "statistic": "abundance",
+                "group": "native",
+                "value": 6.42,
+                "ci95": [3.38,12.25]
+              }
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "opposite",
+              "basis": "descriptive_only",
+              "reason": "This exploratory reading compares table estimates. The reported intervals apply to individual groups.",
+              "limitations": ["Few introduced hosts were infected. These summaries share observations and cannot establish a between-range effect."]
+            }
+          }
+        }
+      ]
+    },
+    "L2": {
+      "study": "L",
+      "expertRow": 184,
+      "H": {
+        "text": "Is parasite abundance less negatively associated with condition in the invaded basin?",
+        "formulation": "explicit",
+        "source": "p. 280, Introduction, final paragraph"
+      },
+      "C": {
+        "samples": ["parana", "tocantins"],
+        "detail": "One reservoir per range, sampled in different months. Body condition is a proxy for host performance.",
+        "source": "p. 280, Sampling"
+      },
+      "authors": {
+        "text": "The authors propose release from the effects of S. megalodiscus and caution against interpreting the sparse eye-fluke result.",
+        "source": "p. 286, Discussion, paragraph starting “The opposite”"
+      },
+      "analyses": [
+        {
+          "id": "L2.tapeworm",
+          "question": "Is the link between tapeworm abundance and poorer condition weaker in the invaded basin?",
+          "indicator": "performance",
+          "comparator": "conspecifics",
+          "target": "harm",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Sciadocephalus megalodiscus"},
+          "expected": "weaker_negative",
+          "O": {
+            "measure": "relative_condition",
+            "unit": "fish",
+            "method": "condition_glm",
+            "detail": "Model observed weight divided by weight predicted from length. Candidate terms included locality-by-abundance and parasite-by-parasite interactions.",
+            "source": "p. 280, Sampling and pp. 281–282, Data analyses"
+          },
+          "E": {
+            "observation": "A negative association was reported only in native-range fish.",
+            "source": "p. 282, Results, paragraph on the condition model",
+            "estimates": [
+              {"statistic": "t", "group": "reported_association", "value": -3.06},
+              {"statistic": "p", "group": "reported_association", "value": 0.004}
+            ],
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "The pattern suggests attenuation. The reported t statistic alone does not identify a locality-by-abundance contrast.",
+              "limitations": ["Prevalence was 0.11 in the introduced sample (p. 283, Table 1).", "The full model supplement was unavailable. The exact interaction estimate remains unverified."]
+            }
+          }
+        },
+        {
+          "id": "L2.nematode",
+          "question": "Does the association between Contracaecum and condition differ between basins?",
+          "indicator": "performance",
+          "comparator": "conspecifics",
+          "target": "harm",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Contracaecum sp."},
+          "expected": "weaker_negative",
+          "O": {
+            "measure": "relative_condition",
+            "unit": "fish",
+            "method": "condition_glm",
+            "detail": "Model observed weight divided by weight predicted from length. Candidate terms included locality-by-abundance and parasite-by-parasite interactions.",
+            "source": "p. 280, Sampling and pp. 281–282, Data analyses"
+          },
+          "E": {
+            "observation": "A negative association was reported in both basins.",
+            "source": "p. 282, Results, paragraph on the condition model",
+            "estimates": [
+              {"statistic": "t", "group": "reported_association", "value": -2.34},
+              {"statistic": "p", "group": "reported_association", "value": 0.025}
+            ],
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "A shared sign allows different magnitudes. The text gives no clear difference estimate.",
+              "limitations": ["Parasite abundance also differed by basin.", "The full model supplement was unavailable. The exact interaction estimate remains unverified."]
+            }
+          }
+        },
+        {
+          "id": "L2.eye_fluke",
+          "question": "Does the association between eye flukes and condition differ between basins?",
+          "indicator": "performance",
+          "comparator": "conspecifics",
+          "target": "harm",
+          "reference": "across_ranges",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Austrodiplostomum sp."},
+          "expected": "weaker_negative",
+          "O": {
+            "measure": "relative_condition",
+            "unit": "fish",
+            "method": "condition_glm",
+            "detail": "Model observed weight divided by weight predicted from length. Candidate terms included locality-by-abundance and parasite-by-parasite interactions.",
+            "source": "p. 280, Sampling and pp. 281–282, Data analyses"
+          },
+          "E": {
+            "observation": "A negative association was reported only in native-range fish.",
+            "source": "p. 282, Results, paragraph on the condition model",
+            "estimates": [
+              {"statistic": "t", "group": "reported_association", "value": -2.19},
+              {"statistic": "p", "group": "reported_association", "value": 0.035}
+            ],
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "The authors question biological relevance given sparse infections in the native sample.",
+              "limitations": ["Only three native fish were infected (p. 286). The model also reports parasite-by-parasite interactions.", "The full model supplement was unavailable. The exact interaction estimate remains unverified."]
+            }
+          }
+        }
+      ]
+    },
+    "L3": {
+      "study": "L",
+      "expertRow": 182,
+      "H": {
+        "text": "Do introduced fish carry fewer shared parasites than local native predators?",
+        "formulation": "explicit",
+        "source": "p. 280, Introduction, final paragraph"
+      },
+      "C": {
+        "samples": ["parana", "hoplias", "raphiodon"],
+        "detail": "Each host sample contains 27 fish. The two native samples were collected earlier.",
+        "source": "p. 280, Sampling"
+      },
+      "authors": {
+        "text": "The authors suggest a potential advantage for eye flukes and little evidence for a generalist nematode advantage.",
+        "source": "p. 279, Abstract and p. 286, Community scale"
+      },
+      "analyses": [
+        {
+          "id": "L3.hoplias",
+          "question": "Do introduced peacock bass carry fewer Contracaecum larvae than Hoplias malabaricus?",
+          "indicator": "infestation",
+          "comparator": "native_predator",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Contracaecum sp."},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "mann_whitney",
+            "detail": "Compare nematode abundance in C. piquiti and Hoplias malabaricus.",
+            "source": "p. 282, Data analyses and p. 285, Table 2",
+            "sampleSubset": ["parana", "hoplias"]
+          },
+          "E": {
+            "observation": "The pairwise comparison with Hoplias malabaricus was non-significant.",
+            "source": "p. 285, Table 2, C. piquiti × Hoplias malabaricus",
+            "estimates": [
+              {"statistic": "p", "group": "introduced_vs_native", "value": 0.229}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "unclear",
+              "basis": "unresolved_contrast",
+              "reason": "The reported test does not distinguish the predicted reduction from sampling variability.",
+              "limitations": ["The significant three-host test includes a difference between the two native hosts."]
+            }
+          }
+        },
+        {
+          "id": "L3.raphiodon",
+          "question": "Do introduced peacock bass carry fewer Contracaecum larvae than Raphiodon vulpinus?",
+          "indicator": "infestation",
+          "comparator": "native_predator",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Contracaecum sp."},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "mann_whitney",
+            "detail": "Compare nematode abundance in C. piquiti and Raphiodon vulpinus.",
+            "source": "p. 282, Data analyses and p. 285, Table 2",
+            "sampleSubset": ["parana", "raphiodon"]
+          },
+          "E": {
+            "observation": "The pairwise comparison with Raphiodon vulpinus was non-significant.",
+            "source": "p. 285, Table 2, C. piquiti × Raphiodon vulpinus",
+            "estimates": [
+              {"statistic": "p", "group": "introduced_vs_native", "value": 0.088}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "unclear",
+              "basis": "unresolved_contrast",
+              "reason": "The reported test does not distinguish the predicted reduction from sampling variability.",
+              "limitations": ["The significant three-host test includes a difference between the two native hosts."]
+            }
+          }
+        },
+        {
+          "id": "L3.eye_fluke",
+          "question": "Do introduced peacock bass carry fewer eye flukes than Hoplias malabaricus?",
+          "indicator": "infestation",
+          "comparator": "native_predator",
+          "target": "burden",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Diplostomidae"},
+          "expected": "lower",
+          "O": {
+            "measure": "abundance",
+            "unit": "fish",
+            "method": "mann_whitney",
+            "detail": "Compare eye-fluke abundance in C. piquiti and H. malabaricus.",
+            "source": "p. 282, Data analyses",
+            "sampleSubset": ["parana", "hoplias"]
+          },
+          "E": {
+            "observation": "Higher abundance was reported in H. malabaricus, with a questionable printed U statistic.",
+            "source": "p. 282, Results, eye-fluke paragraph and p. 285, Fig. 3b",
+            "estimates": [
+              {"statistic": "U", "group": "as_printed", "value": 1656.5},
+              {"statistic": "p", "group": "as_printed", "value": 0.007}
+            ],
+            "assessment": {
+              "relevance": "direct",
+              "pattern": "predicted",
+              "basis": "reporting_issue",
+              "reason": "The reported direction agrees with the prediction, but the printed U exceeds 27 × 27 = 729 for a conventional two-sample U.",
+              "limitations": ["The p-value is reproduced as reported. Its calculation is unverified."]
+            }
+          }
+        }
+      ]
+    },
+    "L4": {
+      "study": "L",
+      "expertRow": null,
+      "H": {
+        "text": "Is the condition association with Contracaecum weaker in introduced fish than in a native predator?",
+        "formulation": "reconstructed",
+        "source": "p. 282, Data analyses, additional analyses"
+      },
+      "C": {
+        "samples": ["parana", "raphiodon"],
+        "detail": "Only R. vulpinus had condition data among local native comparators.",
+        "source": "p. 282, Data analyses"
+      },
+      "authors": {"text": "The authors describe no weaker effect in the introduced host.", "source": "p. 286, Community scale"},
+      "analyses": [
+        {
+          "id": "L4.condition",
+          "question": "Is the link between Contracaecum and poorer condition weaker in peacock bass than in Raphiodon vulpinus?",
+          "indicator": "performance",
+          "comparator": "native_predator",
+          "target": "harm",
+          "reference": "local_natives",
+          "scope": {"origin": "any", "specificity": "unrestricted", "taxon": "Contracaecum sp."},
+          "expected": "weaker_negative",
+          "O": {
+            "measure": "relative_condition",
+            "unit": "fish",
+            "method": "condition_glm",
+            "detail": "Model relative condition using host species and nematode abundance.",
+            "source": "p. 282, Data analyses"
+          },
+          "E": {
+            "observation": "Neither predictor was retained.",
+            "source": "p. 282, Results, last paragraph",
+            "assessment": {
+              "relevance": "indirect",
+              "pattern": "unclear",
+              "basis": "missing_contrast",
+              "reason": "Variable selection does not resolve a difference in slopes. The methods list two predictors without an explicit interaction.",
+              "limitations": ["Only one native comparator had condition data. Performance is inferred from condition."]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
