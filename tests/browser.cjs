@@ -31,14 +31,10 @@ const url=process.env.APP_URL||'http://127.0.0.1:4180/'
     assert.ok(await page.locator('#tip').isVisible())
     await page.keyboard.press('Escape')
     await click('source:R2.richness')
-    await page.locator('dialog .source-grid, dialog .source-references').waitFor()
-    const references=page.locator('dialog .source-references')
-    if(await references.count()){
-      assert.equal(await references.locator('[aria-current] dt').innerText(),'Evidence')
-      assert.match(await references.locator('[aria-current] dd').innerText(),/Fig. 1/)
-      assert.equal(await references.locator('a').getAttribute('href'),'https://doi.org/10.1016/j.ijpara.2010.05.007')
-      assert.equal(await references.locator('button').count(),0)
-    }
+    await page.locator('dialog .source-grid').waitFor()
+    assert.equal(await page.locator('.source-grid .current').getAttribute('aria-label'),'Evidence, page 1526')
+    assert.equal(await page.locator('.source-grid aside a').first().getAttribute('href'),'https://doi.org/10.1016/j.ijpara.2010.05.007')
+    assert.equal(await page.locator('.highlight').count(),2)
     if(process.env.CHECK_PAGES){
       await page.waitForFunction(()=>document.querySelector('.zoom-window img')?.naturalWidth>0)
       assert.equal(await page.locator('.highlight').count(),2)
@@ -212,11 +208,10 @@ const url=process.env.APP_URL||'http://127.0.0.1:4180/'
     await click('expand:S2.richness')
     await capture('sheath')
     await page.locator('.inline .sources-link').click()
-    if(process.env.CHECK_PAGES){
-      await page.waitForFunction(()=>document.querySelector('.zoom-window img')?.naturalWidth>0)
-      assert.equal(await page.locator('.current[data-action^="page:"]').getAttribute('data-action'),'page:2240:3')
-      assert.ok(await page.locator('.highlight').evaluate(el=>el.offsetTop>el.parentNode.offsetHeight*.35))
-    }
+    await page.waitForFunction(()=>document.querySelector('.zoom-window img')?.naturalWidth>0||
+      document.querySelector('.zoom-window canvas:not([hidden])')?.width>1000,null,{timeout:12000})
+    assert.equal(await page.locator('.current[data-action^="page:"]').getAttribute('data-action'),'page:2240:3')
+    assert.ok(await page.locator('.highlight').evaluate(el=>el.offsetTop>el.parentNode.offsetHeight*.35))
     await click('close')
     await page.locator('.inline .collapse').click()
     assert.equal(await page.locator('.inline').count(),0)

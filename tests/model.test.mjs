@@ -107,17 +107,23 @@ test('A prediction paired with an observation does not imply a direct test',()=>
   }
 })
 
-test('Without private scans, Sources lists all locations and highlights the selected field',()=>{
+test('Public Sources links to the paper and locates the selected field without private scans',()=>{
   for(const a of rows){
     const refs=sources(a)
     for(const [i,ref] of refs.entries()){
       const html=sourceView(a,ref.pages[0],{},i)
       clean(html)
       assert.ok(html.includes('href="https://doi.org/'+a.doi+'"'))
-      assert.equal((html.match(/<dd>/g)||[]).length,refs.length)
-      const current=html.match(/aria-current="true">\s*<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/)
-      assert.deepEqual(current?.slice(1),[esc(ref.label),esc(ref.source)])
-      assert.doesNotMatch(html,/<button|<img|unavailable|paper-view/)
+      assert.ok(html.includes('aria-pressed="true" aria-label="'+esc(ref.label)+', page '+ref.pages[0]+'"'))
+      assert.ok(html.includes(esc(ref.source)))
+      assert.match(html,/class="highlight"/)
+      assert.doesNotMatch(html,/local-pages/)
+      if(a.study==='S'){
+        assert.match(html,/assets\/Sheath.pdf#page=\d+/)
+        assert.match(html,/<canvas/)
+      }
+      else assert.match(html,/type="file"/)
+      assert.match(sourceView(a,ref.pages[0],{},i,'pdf'),/<canvas/)
     }
   }
 })

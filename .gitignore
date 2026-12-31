@@ -1,6 +1,7 @@
 # Private copies of the articles and source workbooks
 /local-pages/
 *.pdf
+!/assets/Sheath.pdf
 !/output/pdf/METHODS.pdf
 *.xlsx
 *.xls

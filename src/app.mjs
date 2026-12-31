@@ -4,6 +4,7 @@ import {introduction,results} from './mechanism.mjs'
 import {matchingAnalyses} from './filters.mjs'
 import {picker,chooser,comparison} from './compare.mjs'
 import {glossaryView,indexView,recordView,methods,sourceView} from './library.mjs'
+import {hasPaper,renderPage,useCopy} from './papers.mjs'
 
 const $=s=>document.querySelector(s)
 const main=$('main'), modal=$('#modal'), tip=$('#tip')
@@ -12,7 +13,7 @@ const json=async path=>{
   if(!response.ok)throw Error(path)
   return response.json()
 }
-// The published project excludes private paper previews.
+// Pre-rendered private pages are optional on the local server.
 const manifest=location.hostname.endsWith('.github.io')
   ? Promise.resolve({})
   : json('local-pages/manifest.json').catch(()=>({}))
@@ -159,22 +160,71 @@ function fitEvidence(image){
   const maxHeight=$('.zoom-window').clientHeight-30
   setZoom(Math.min(900/image.clientWidth,(image.clientWidth-24)/width,maxHeight/height))
 }
-async function showSource(n,selected=3){
+let frameObserver
+// Only Chromium desktop's built-in viewer has the fixed FitH margins used below.
+const canEmbed=navigator.pdfViewerEnabled&&/Chrome\//.test(navigator.userAgent)&&!/Android|Edg\//.test(navigator.userAgent)
+let embedded=canEmbed
+async function showSource(n,selected=3,error=false){
   const a=source
   const files=await manifest
   if(source!==a)return
   zoom=1
-  showDialog('Original source',sourceView(a,n,files,selected),'sources')
-  const reference=modal.querySelector('.source-references [aria-current]')
-  if(reference){
-    reference.scrollIntoView({block:'nearest'})
-    return
+  frameObserver?.disconnect()
+  const mode=error?'error':hasPaper(a.study)?'pdf':a.study==='L'&&embedded?'remote':'guide'
+  showDialog('Original source',sourceView(a,n,files,selected,mode),'sources')
+  const input=modal.querySelector('input[type=file]')
+  if(input)input.onchange=async()=>{
+    const file=input.files[0]
+    if(!file)return
+    const message=input.closest('.copy-tools').querySelector('small')
+    message.textContent='Checking PDF…'
+    try{
+      await useCopy(a,file)
+      if(input.isConnected&&modal.open)showSource(n,selected)
+    }catch{
+      input.value=''
+      message.textContent='Could not match this PDF. Choose the published version of '+a.citation+'.'
+    }
+  }
+  const guide=modal.querySelector('[data-action="guide"]')
+  if(guide)guide.onclick=()=>{embedded=!embedded;showSource(n,selected)}
+  else if(input&&a.study==='L'&&canEmbed&&!hasPaper('L')){
+    input.closest('.copy-tools').insertAdjacentHTML('beforeend',btn('read-online','View PDF'))
+    modal.querySelector('[data-action="read-online"]').onclick=()=>{embedded=true;showSource(n,selected)}
   }
   const side=$('.source-grid aside'), active=side.querySelector('.current')
   if(active&&active.getBoundingClientRect().bottom>side.getBoundingClientRect().bottom-8){
     side.scrollTop=active.getBoundingClientRect().top-side.getBoundingClientRect().top-side.clientHeight/2
   }
   const image=$('.paper-sheet img')
+  const sheet=$('.remote-paper')
+  if(sheet){
+    // Keep the frame at a constant size. Clip viewer gutters before rotating Table 1.
+    const frame=sheet.querySelector('iframe')
+    const resize=()=>{
+      const scale=sheet.clientWidth/(n===283?2083:1568)
+      frame.style.transform='scale('+scale+') '+(n===283?'translate(2083px,0) rotate(90deg) ':'')+'translate(-16px,-4px)'
+    }
+    frameObserver=new ResizeObserver(resize)
+    frameObserver.observe(sheet)
+    resize()
+    fitEvidence(sheet)
+  }
+  const canvas=$('.paper-sheet canvas')
+  if(canvas){
+    const viewport=canvas.closest('.zoom-window')
+    viewport.setAttribute('aria-busy','true')
+    try{
+      const number=await renderPage(a,n,canvas)
+      if(!canvas.isConnected||!modal.open)return
+      canvas.hidden=false
+      viewport.removeAttribute('aria-busy')
+      modal.querySelector('.paper-view b').textContent+=' · PDF page '+number
+      fitEvidence(canvas)
+    }catch{
+      if(canvas.isConnected&&modal.open)showSource(n,selected,true)
+    }
+  }
   if(image){
     if(image.complete&&image.naturalWidth)fitEvidence(image)
     else image.addEventListener('load',()=>fitEvidence(image),{once:true})
@@ -213,7 +263,7 @@ document.addEventListener('pointerout',e=>{
 window.addEventListener('scroll',hideTip,{passive:true})
 window.addEventListener('resize',hideTip)
 window.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()})
-modal.addEventListener('close',()=>{if(!modal.open)modal.replaceChildren()})
+modal.addEventListener('close',()=>{if(!modal.open){frameObserver?.disconnect();modal.replaceChildren()}})
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]')

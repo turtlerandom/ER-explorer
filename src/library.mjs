@@ -1,7 +1,9 @@
 import {regions} from './locations.mjs'
-import {rows,groups,brief,data,sources,firstPage,primaryPage,glossary,titles,network,hRef} from './model.mjs'
+import {rows,groups,brief,data,sources,firstPage,glossary,titles,network,hRef} from './model.mjs'
 import {btn,esc,ext,badge,arrow} from './ui.mjs'
-import {detail,detailActions} from './results.mjs'
+import {bundled} from './papers.mjs'
+import {soloPlot} from './charts.mjs'
+import {detail,detailActions,hoce} from './results.mjs'
 
 
 import {indexBranches,branchOf,filters} from './filters.mjs'
@@ -52,32 +54,55 @@ export function methods(){
   <h3>Primary studies</h3><p>Open Sources in an analysis for page, figure and table references.</p>${Object.entries(data.studies).map(([k,s])=>`<p><b>${s.citation}</b> · ${ext('https://doi.org/'+s.doi,titles[k])}</p>`).join('')}
   <p><small>Claude, ChatGPT and Codex assisted with extraction, review, design and implementation.</small></p></div>`
 }
-function references(a,pages,selected){
-  return `<div class="source-references">
-    <h3>${esc(brief[a.id])}</h3>
-    <p><b>${esc(a.citation)}</b> · ${esc(titles[a.study])}</p>
-    ${ext('https://doi.org/'+a.doi,'Open article via DOI')}
-    <p class="hint">Page numbers refer to the published article.</p>
-    <dl>${pages.map((s,i)=>`<div${i===selected?' aria-current="true"':''}>
-      <dt>${esc(s.label)}</dt><dd>${esc(s.source)}</dd></div>`).join('')}</dl>
+const hosts={
+  R:'https://repository.si.edu/server/api/core/bitstreams/e132c7e4-396c-4897-abb9-cc56322a045b/content',
+  L:'https://www.otago.ac.nz/parasitegroup/PDF%20papers/Lacerdaetal2013-PRes.pdf',
+  S:bundled
+}
+
+function guide(a,n,ref,selected,highlights){
+  const summary=hoce(a)[selected]??(selected===4?a.authors.text:
+    a.C.samples.find(s=>s.source===ref.source)?.description??hoce(a)[3])
+  return `<div class="page-guide">
+    <div class="guide-body">
+      <div class="page-map${n===283?' landscape':''}" aria-label="Location on page ${n}" role="img">${highlights}</div>
+      <div><small>Page guide · ${esc(ref.source)}</small>
+        <h3>${ref.label}</h3><p>${esc(summary)}</p>
+      </div>
+    </div>
+    ${['Evidence','Estimate','Figure'].includes(ref.label)?soloPlot(a):''}
   </div>`
 }
-export function sourceView(a,n,manifest,selected=3){
+export function sourceView(a,n,manifest,selected=3,mode='guide'){
   const pdfPage=n-firstPage[a.study]+1
   const src=a.study+'-'+n
   const pages=sources(a)
-  if(!manifest[src])return references(a,pages,selected)
-  if(!pages.some(s=>s.pages.includes(primaryPage(a))))pages.push({label:'Result',source:'Reported result',pages:[primaryPage(a)]})
-  const areas=regions(a,n,pages[selected].label)
+  if(manifest[src])mode='image'
+  else if(a.study==='S'&&mode!=='error')mode='pdf'
+  const url=hosts[a.study]+'#page='+(pdfPage+(a.study==='R'?1:0))
+  const ref=pages[selected]
+  const areas=regions(a,n,ref.label)
   const highlights=areas.map(([x,y,w,h])=>`<span aria-hidden="true" class="highlight" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`).join('')
+  const preview=mode==='image'||mode==='pdf'||mode==='remote'
+  const label=esc(a.citation)+', article page '+n
+  const page=mode==='image'?`<img alt="${label}" src="local-pages/${src}.jpg">`:
+    mode==='remote'?`<div class="remote-paper${n===283?' landscape':''}"><iframe tabindex="-1" title="${label}" referrerpolicy="no-referrer" src="${url}&view=FitH&toolbar=0&navpanes=0"></iframe></div>`:
+    `<canvas role="img" aria-label="${label}" hidden></canvas>`
   return `<div class="source-grid">
     <aside><h3>${a.citation}</h3><strong>${brief[a.id]}</strong>
     ${pages.map((s,i)=>`<section><b>${s.label}</b><small>${esc(s.source)}</small>
       ${s.pages.map(p=>btn('page:'+p+':'+i,p,p===n&&i===selected?'current':'',`aria-pressed="${p===n&&i===selected}" aria-label="${s.label}, page ${p}"`)).join('')}</section>`).join('')}
      ${ext('https://doi.org/'+a.doi,'Open article via DOI')}
-     ${a.study==='S'?'<p><small>This copy lacks printed page numbers. Page numbers follow the published article, beginning at 2235.</small></p>':''}</aside>
-    <div class="paper-view"><div class="between"><b>Article p. ${n} &nbsp; / &nbsp; PDF page ${pdfPage}</b>
-      <div class="zoom">${areas.length?btn('refocus','Locate'):''}${btn('zoom:out','−','','aria-label="Zoom out"')}${btn('zoom:fit','Fit width') }${btn('zoom:in','+','','aria-label="Zoom in"')}</div></div>
-    <div class="zoom-window" tabindex="0" aria-label="${pages[selected].label}, highlighted article page ${n}"><div class="paper-sheet"><img alt="${a.citation}, article page ${n}" src="local-pages/${src}.jpg">${highlights}</div></div>
+     ${a.study==='S'?`<p><small>Original PDF © Sheath et al. (2015) · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}. Highlights and page numbers added in this viewer.</small></p>`:''}</aside>
+    <div class="paper-view"><div class="between"><b>Article p. ${n}</b>
+      <div class="zoom">${preview?(areas.length?btn('refocus','Locate'):'')+btn('zoom:out','−','','aria-label="Zoom out"')+btn('zoom:fit','Fit width')+btn('zoom:in','+','','aria-label="Zoom in"'):''}
+      ${ext(url,'Open PDF')}</div></div>
+    ${preview?`<div class="zoom-window" tabindex="0" aria-label="${ref.label}, highlighted article page ${n}"><div class="paper-sheet">${page}${highlights}</div></div>`:guide(a,n,ref,selected,highlights)}
+    ${mode==='error'?'<p role="alert">This page could not be displayed. Open the PDF directly.</p>':''}
+    ${mode==='image'||mode==='pdf'?'':`<div class="copy-tools">
+      <label class="copy-action">Use my PDF<input type="file" accept=".pdf,application/pdf"></label>
+      <small role="status">${mode==='remote'?'PDF hosted by the University of Otago.':'Choose your copy to highlight the original page. The file stays in this tab.'}</small>
+      ${mode==='remote'?btn('guide','Page guide'):''}
+    </div>`}
     </div></div>`
 }

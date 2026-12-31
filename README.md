@@ -23,7 +23,7 @@ In **Compare**, click the selected card to choose a starting analysis. Select a 
 
 - **Mechanism** links each prediction to the studies that address it. Select a chart row to read the hypothesis, operationalization, context and evidence (HOCE).
 - **Question index** groups 24 analyses or descriptive summaries under 13 research questions. Filter by branch, study, measure or expert rating. A question appears if any of its analyses matches the selected measure.
-- **Sources** gives journal page numbers, section or figure and table references, and the article DOI. Full text access depends on the publisher. Paper images are optional and excluded from this repository.
+- **Sources** opens the cited page or a location guide. Choose a page beside a section to see the relevant passage, table or figure. **Locate** recentres the highlight.
 - **Compare HOCE** aligns two records and links each component to its source. **Glossary** explains the terms and sub-hypothesis codes.
 
 Eight questions link to six expert ratings. Each rating applies to a study and sub-hypothesis. Blank entries have no linked rating. Some analyses share observations, so counting them as independent votes would overstate the evidence.
@@ -81,6 +81,14 @@ npm run test:browser
 The browser tests regenerate the screenshots. Set `CHROME_PATH` to use an existing Chrome executable instead of installing Chromium. Set `CHECK_PAGES=1` to include private preview checks.
 
 To regenerate the methods PDF from the Markdown, run `python tools/methods.py` with ReportLab installed.
+
+### Article viewer
+
+The [original PDF](assets/Sheath.pdf) by Danny J. Sheath, Chris F. Williams, Amy J. Reading and J. Robert Britton ([2015](https://doi.org/10.1007/s10530-015-0857-8)) is included unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The viewer overlays highlights and supplies journal page numbers.
+
+The other two PDFs are hosted externally. Desktop Chrome can display [Lacerda et al.](https://www.otago.ac.nz/parasitegroup/PDF%20papers/Lacerdaetal2013-PRes.pdf) directly from the University of Otago. [Roche et al.](https://repository.si.edu/items/9733a2da-2ee8-42a8-a19c-89adbf83343d) opens in a separate tab through the Smithsonian. Its repository copy includes a cover page. Access may require browser verification.
+
+The page guide shows approximate locations and our summaries. For full highlights, choose **Use my PDF** with the corresponding published paper. The file stays in memory in the current tab and is never uploaded. The viewer uses [PDF.js](https://github.com/mozilla/pdf.js) 5.6.205 ([Apache 2.0](vendor/LICENSE)).
 
 ### Optional private paper previews
 
