@@ -45,7 +45,14 @@ export function meaningNote(r,field){
 export function contrast(a,b,c){
   const {meaning:m,measurement:o,context}=c.differences
   if(!a.code&&!b.code)return 'One study traces parasite origins and the other examines shared records. Neither directly tests a reduction in infestation.'
-  if(!a.code||!b.code)return 'Only one analysis compares host groups directly. The other supplies evidence about '+((!a.code?a:b).target==='original'?'parasite origins.':'local acquisition and possible spillover.')
+  if(!a.code||!b.code){
+    const [prediction,observation]=a.code?[a,b]:[b,a]
+    const question=prediction.indicator==='performance'
+      ? 'One analysis asks whether infection is less strongly associated with poor body condition in introduced fish.'
+      : 'One analysis asks whether introduced fish carry fewer parasites.'
+    const context=observation.target==='original'?'parasite origins':'local acquisition and possible spillover'
+    return question+' The other provides context about '+context+'.'
+  }
   if(!m.length){
     if(o.includes('measure'))return 'Both analyses address the same '+a.code+' prediction. They measure different aspects of infestation.'
     if(o.includes('unit'))return 'The '+a.code+' prediction stays the same. Richness is summarised at different scales.'

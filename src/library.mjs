@@ -52,10 +52,21 @@ export function methods(){
   <h3>Primary studies</h3><p>Open Sources in an analysis for page, figure and table references.</p>${Object.entries(data.studies).map(([k,s])=>`<p><b>${s.citation}</b> · ${ext('https://doi.org/'+s.doi,titles[k])}</p>`).join('')}
   <p><small>Claude, ChatGPT and Codex assisted with extraction, review, design and implementation.</small></p></div>`
 }
+function references(a,pages,selected){
+  return `<div class="source-references">
+    <h3>${esc(brief[a.id])}</h3>
+    <p><b>${esc(a.citation)}</b> · ${esc(titles[a.study])}</p>
+    ${ext('https://doi.org/'+a.doi,'Open article via DOI')}
+    <p class="hint">Page numbers refer to the published article.</p>
+    <dl>${pages.map((s,i)=>`<div${i===selected?' aria-current="true"':''}>
+      <dt>${esc(s.label)}</dt><dd>${esc(s.source)}</dd></div>`).join('')}</dl>
+  </div>`
+}
 export function sourceView(a,n,manifest,selected=3){
   const pdfPage=n-firstPage[a.study]+1
   const src=a.study+'-'+n
   const pages=sources(a)
+  if(!manifest[src])return references(a,pages,selected)
   if(!pages.some(s=>s.pages.includes(primaryPage(a))))pages.push({label:'Result',source:'Reported result',pages:[primaryPage(a)]})
   const areas=regions(a,n,pages[selected].label)
   const highlights=areas.map(([x,y,w,h])=>`<span aria-hidden="true" class="highlight" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></span>`).join('')
@@ -66,8 +77,7 @@ export function sourceView(a,n,manifest,selected=3){
      ${ext('https://doi.org/'+a.doi,'Open article via DOI')}
      ${a.study==='S'?'<p><small>This copy lacks printed page numbers. Page numbers follow the published article, beginning at 2235.</small></p>':''}</aside>
     <div class="paper-view"><div class="between"><b>Article p. ${n} &nbsp; / &nbsp; PDF page ${pdfPage}</b>
-      ${manifest[src]?`<div class="zoom">${areas.length?btn('refocus','Locate'):''}${btn('zoom:out','−','','aria-label="Zoom out"')}${btn('zoom:fit','Fit width') }${btn('zoom:in','+','','aria-label="Zoom in"')}</div>`:''}</div>
-    ${manifest[src]?`<div class="zoom-window" tabindex="0" aria-label="${pages[selected].label}, highlighted article page ${n}"><div class="paper-sheet"><img alt="${a.citation}, article page ${n}" src="local-pages/${src}.jpg">${highlights}</div></div>`:
-     `<p>This local page preview is unavailable. Use the source locations and ${ext('https://doi.org/'+a.doi,'open the paper')}.</p>`}
+      <div class="zoom">${areas.length?btn('refocus','Locate'):''}${btn('zoom:out','−','','aria-label="Zoom out"')}${btn('zoom:fit','Fit width') }${btn('zoom:in','+','','aria-label="Zoom in"')}</div></div>
+    <div class="zoom-window" tabindex="0" aria-label="${pages[selected].label}, highlighted article page ${n}"><div class="paper-sheet"><img alt="${a.citation}, article page ${n}" src="local-pages/${src}.jpg">${highlights}</div></div>
     </div></div>`
 }

@@ -1,5 +1,5 @@
 import {regions} from '../src/locations.mjs'
-import {badge,annotated} from '../src/ui.mjs'
+import {badge,annotated,esc} from '../src/ui.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
@@ -9,7 +9,8 @@ import {comparison,picker} from '../src/compare.mjs'
 import {studyText,analysisText} from '../data/readings.mjs'
 import {reading,home,data} from '../src/model.mjs'
 import {matchingAnalyses} from '../src/filters.mjs'
-import {recordView,indexView} from '../src/library.mjs'
+import {recordView,indexView,sourceView} from '../src/library.mjs'
+import {contrast} from '../src/contrast.mjs'
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name,import.meta.url)))
 init(read('er.json'),read('glossary.json'))
@@ -94,6 +95,31 @@ test('Compare distinguishes the branch, parasite scope, unit and statistical mod
   assert.match(show('L3.hoplias','L3.raphiodon','context'),/native species and samples differ/)
   assert.match(show('L1.intensity','L1.abundance','measurement'),/infected fish only/i)
   assert.match(show('R1.origin','S5.exchange','meaning'),/Neither directly tests/)
+})
+
+test('A prediction paired with an observation does not imply a direct test',()=>{
+  for(const a of rows.filter(r=>r.code))for(const b of rows.filter(r=>!r.code)){
+    const summary=contrast(a,b,diff(a,b))
+    assert.equal(summary,contrast(b,a,diff(b,a)))
+    assert.match(summary,a.indicator==='performance'?/asks whether infection.*body condition/:/asks whether introduced fish carry fewer parasites/)
+    assert.match(summary,b.target==='original'?/parasite origins/:/local acquisition/)
+    assert.doesNotMatch(summary,/directly/)
+  }
+})
+
+test('Without private scans, Sources lists all locations and highlights the selected field',()=>{
+  for(const a of rows){
+    const refs=sources(a)
+    for(const [i,ref] of refs.entries()){
+      const html=sourceView(a,ref.pages[0],{},i)
+      clean(html)
+      assert.ok(html.includes('href="https://doi.org/'+a.doi+'"'))
+      assert.equal((html.match(/<dd>/g)||[]).length,refs.length)
+      const current=html.match(/aria-current="true">\s*<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/)
+      assert.deepEqual(current?.slice(1),[esc(ref.label),esc(ref.source)])
+      assert.doesNotMatch(html,/<button|<img|unavailable|paper-view/)
+    }
+  }
 })
 
 test('Only regression slopes use the reference slope graphic',()=>{

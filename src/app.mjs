@@ -165,6 +165,11 @@ async function showSource(n,selected=3){
   if(source!==a)return
   zoom=1
   showDialog('Original source',sourceView(a,n,files,selected),'sources')
+  const reference=modal.querySelector('.source-references [aria-current]')
+  if(reference){
+    reference.scrollIntoView({block:'nearest'})
+    return
+  }
   const side=$('.source-grid aside'), active=side.querySelector('.current')
   if(active&&active.getBoundingClientRect().bottom>side.getBoundingClientRect().bottom-8){
     side.scrollTop=active.getBoundingClientRect().top-side.getBoundingClientRect().top-side.clientHeight/2

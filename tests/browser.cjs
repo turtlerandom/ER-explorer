@@ -31,7 +31,14 @@ const url=process.env.APP_URL||'http://127.0.0.1:4180/'
     assert.ok(await page.locator('#tip').isVisible())
     await page.keyboard.press('Escape')
     await click('source:R2.richness')
-    await page.locator('dialog .source-grid').waitFor()
+    await page.locator('dialog .source-grid, dialog .source-references').waitFor()
+    const references=page.locator('dialog .source-references')
+    if(await references.count()){
+      assert.equal(await references.locator('[aria-current] dt').innerText(),'Evidence')
+      assert.match(await references.locator('[aria-current] dd').innerText(),/Fig. 1/)
+      assert.equal(await references.locator('a').getAttribute('href'),'https://doi.org/10.1016/j.ijpara.2010.05.007')
+      assert.equal(await references.locator('button').count(),0)
+    }
     if(process.env.CHECK_PAGES){
       await page.waitForFunction(()=>document.querySelector('.zoom-window img')?.naturalWidth>0)
       assert.equal(await page.locator('.highlight').count(),2)
